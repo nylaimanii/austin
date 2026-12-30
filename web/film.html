@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>austin film</title><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>body{overflow:hidden}.stage{width:100vw;height:100vh}</style><body class="film"><div class="stage"><canvas></canvas><div class="tries"></div></div>
+<script type="module">
+import { Stage } from './stage.js';
+const s = new Stage(document.querySelector('canvas'), { ratio: 1, film: +new URLSearchParams(location.search).get('n') || 12 });
+window.film = { stage: s,
+  async load(id, shot = 'wide', zoom = 1, number = true) { s.size(innerWidth, innerHeight); const q = await fetch('/runs/' + id + '.json'); if (!q.ok) throw new Error('no run called ' + id); const r = await q.json(); s.load(r); document.querySelector('.tries').textContent = number && !r.meta.posed ? Math.max(1, r.meta.attempt).toLocaleString('en-US') : ''; await document.fonts.load('600 20px Fraunces'); s.shot = shot; s.zoom = zoom; s.seek(0); return s.dur; },
+  seek(t) { s.seek(t); s.draw(); } };
+window.ready = true;
+</script>

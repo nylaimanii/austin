@@ -1,0 +1,10 @@
+.env
+.venv/
+node_modules/
+runs/
+footage/
+video/
+__pycache__/
+.ready
+.DS_Store
+*.log

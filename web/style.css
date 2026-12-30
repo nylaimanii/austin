@@ -1,0 +1,7 @@
+@font-face{font-family:Fraunces;src:url(vendor/fonts/fraunces-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:JB;src:url(vendor/fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+:root{--bone:#f5efe4;--ink:#231c16;--soft:#6e6153;--line:#dccfba;--pink:#e01670}
+*{box-sizing:border-box;margin:0}body{background:var(--bone);color:var(--ink);font:15px/1.45 JB,monospace}
+.stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff1e4 0%,#f8d9c6 55%,#eebfae 100%);container-type:inline-size}
+.stage canvas{display:block;width:100%;height:100%}
+.tries{position:absolute;left:2.6cqw;bottom:2.2cqw;font:600 2.4cqw/1 Fraunces,serif;pointer-events:none;text-shadow:0 0 .12em #f6f1e4,0 0 .3em #f6f1e4,0 0 .6em #f6f1e4}@media(max-aspect-ratio:1/1){.film .tries{font-size:4cqw}}
